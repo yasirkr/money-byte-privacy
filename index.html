@@ -8,6 +8,7 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --surface: #0f172a;
       --border: #334155;
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -16,47 +17,78 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 32px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px 28px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-block;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
     }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-link:hover { text-decoration: underline; }
     h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
       line-height: 1.25;
     }
-    .meta {
-      margin: 0 0 24px;
+    .meta-box {
+      margin: 0 0 26px;
+      padding: 14px 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-size: 14px;
       color: var(--muted);
     }
-    h2 {
-      margin: 26px 0 10px;
-      font-size: 18px;
+    .meta-box strong { color: var(--text); }
+    code {
+      background: rgba(56, 189, 248, 0.1);
       color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      padding-bottom: 6px;
     }
     p, li {
       color: var(--muted);
@@ -66,81 +98,95 @@
       padding-left: 20px;
       margin: 8px 0 16px;
     }
-    li { margin-bottom: 6px; }
+    li { margin-bottom: 8px; }
     a { color: var(--accent); }
     .footer {
-      margin-top: 32px;
-      padding-top: 16px;
+      margin-top: 34px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 13px;
       color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .container { padding: 24px 20px; }
+      h1 { font-size: 24px; }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <span class="badge">KR Hikma Apps</span>
+    <div class="topbar">
+      <span class="badge">KR Hikma Apps</span>
+      <a class="nav-link" href="./terms.html">Terms of Service &rarr;</a>
+    </div>
+
     <h1>Privacy Policy</h1>
-    <p class="meta">
-      Application: <strong>MoneyB: Expense Manager</strong> (<code>com.krhikma.moneybyte</code>)<br />
-      Developer: <strong>KR Hikma Apps</strong> &bull; Effective Date: November 30, 2026
-    </p>
+    <div class="meta-box">
+      <strong>Application:</strong> MoneyB: Expense Manager (<code>com.krhikma.moneybyte</code>)<br />
+      <strong>Developer / Publisher:</strong> KR Hikma Apps<br />
+      <strong>Effective Date:</strong> December 1, 2026
+    </div>
 
     <p>
-      KR Hikma Apps built <strong>Money Byte</strong> as an offline-first personal finance and budget management application. This Privacy Policy explains how your information is handled when you use Money Byte.
+      KR Hikma Apps built <strong>MoneyB: Expense Manager</strong> ("MoneyB") as a privacy-first, offline personal finance and expense management application. This Privacy Policy explains how information is handled when you use MoneyB on Android.
     </p>
 
-    <h2>1. Information Collection and Offline Storage</h2>
+    <h2>1. Information Collection and Offline Local Storage</h2>
     <p>
-      <strong>Money Byte does not collect, transmit, or store your personal or financial data on external servers.</strong> All records you enter—including income, expenses, monthly budgets, recurring bills, savings goals, chit funds, and lent/borrowed entries—are stored locally on your device inside an SQLite database.
+      <strong>MoneyB does not collect, transmit, or store your personal or financial records on external servers operated by KR Hikma Apps.</strong> All records you enter—including income, expenses, accounts, monthly budgets, recurring bills, savings goals, recurring deposits (RDs), chit funds, and lent/borrowed entries—are stored locally on your device inside a private SQLite database.
     </p>
     <ul>
-      <li>No account registration or sign-in is required to use the app.</li>
-      <li>KR Hikma Apps cannot view, access, or retrieve the financial entries stored on your device.</li>
-      <li>We do not sell, rent, or share user data with third parties.</li>
+      <li>No user account registration, sign-in, or cloud sync is required to use MoneyB.</li>
+      <li>KR Hikma Apps cannot view, access, or retrieve the financial data stored on your device.</li>
+      <li>We do not sell, rent, trade, or share your personal or financial information with third parties.</li>
     </ul>
 
     <h2>2. Device Permissions Used</h2>
     <ul>
       <li>
-        <strong>Biometric &amp; Fingerprint Authentication (<code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code>):</strong> Used strictly when you enable the optional app-lock feature. Authentication is processed securely by the Android operating system; Money Byte never accesses, reads, or stores your fingerprint or biometric templates.
+        <strong>Biometric &amp; Fingerprint Authentication (<code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code>):</strong> Used strictly when you enable the optional App Lock feature. Authentication is verified locally by the Android operating system; MoneyB never accesses, reads, or stores your biometric templates.
       </li>
       <li>
-        <strong>Storage / File Sharing (User-Initiated Backups &amp; Exports):</strong> Accessed only when you explicitly export a JSON backup, export a CSV report, or select a backup file to restore.
+        <strong>Storage &amp; File Sharing (User-Initiated Backups &amp; Exports):</strong> Accessed only when you explicitly export a JSON backup, export a CSV statement, or select a backup file from your device to restore your records.
       </li>
     </ul>
 
-    <h2>3. Third-Party Services and SDKs</h2>
+    <h2>3. In-App Purchases &amp; Third-Party Services</h2>
     <p>
-      Version 1.0 of Money Byte operates offline and does not integrate third-party advertising networks or behavioral analytics trackers. If future updates introduce optional cloud backup or advertising features, this Privacy Policy and our Google Play Data Safety disclosures will be updated before those changes take effect.
+      MoneyB does not integrate third-party behavioral analytics trackers or advertising networks. If you choose to purchase an optional one-time upgrade (such as MoneyB Pro) through Google Play, payment processing and purchase verification are handled directly by <strong>Google Play Billing</strong> in accordance with Google's Privacy Policy. KR Hikma Apps never receives or stores your bank card, UPI, or payment instrument details.
     </p>
 
     <h2>4. Data Security, Retention, and Deletion</h2>
     <p>
-      Because your financial database resides locally on your device, your data remains on your phone for as long as you keep it. You can protect access using the built-in 4-digit PIN and biometric lock, and create manual backup files at any time.
+      Because your database resides exclusively on your device, your records remain stored on your phone for as long as you keep the app installed. You may protect access using the built-in 4-digit PIN and biometric App Lock, and we strongly recommend creating periodic JSON backups because KR Hikma Apps does not maintain remote copies of your data.
     </p>
     <p>
-      <strong>How to delete your data:</strong> You may delete individual entries at any time, use the in-app reset option to clear all local records, or uninstall Money Byte from your Android device to permanently remove the local database.
+      <strong>How to delete your data:</strong> You can delete individual transactions or plans at any time, use the in-app reset option in Settings to clear all local records, or uninstall MoneyB from your Android device to permanently remove the local database.
     </p>
 
-    <h2>5. Children's Privacy</h2>
+    <h2>5. Age Requirement &amp; Children's Privacy</h2>
     <p>
-      Money Byte is a personal finance utility intended for general audiences aged 13 and older and is not directed to children under 13.
+      MoneyB: Expense Manager is a personal finance utility intended for adults aged <strong>18 and over</strong> and is not directed toward children. We do not knowingly collect personal information from children.
     </p>
 
     <h2>6. Changes to This Privacy Policy</h2>
     <p>
-      KR Hikma Apps may update this Privacy Policy periodically to reflect new app features or legal requirements. Any updates will be published on this page with a revised effective date.
+      KR Hikma Apps may update this Privacy Policy from time to time to reflect new features, billing options, or regulatory requirements. Any revisions will be posted on this page with an updated effective date.
     </p>
 
     <h2>7. Contact Us</h2>
     <p>
-      If you have any questions or privacy inquiries regarding Money Byte, contact <strong>KR Hikma Apps</strong> at:<br />
-      Email: <a href="mailto:yasir.kr@gmail.com">krhikmah@gmail.com</a>
+      For privacy questions, support requests, or developer inquiries regarding <strong>MoneyB: Expense Manager</strong>, please contact <strong>KR Hikma Apps</strong> at:<br />
+      Email: <a href="mailto:krhikmah@gmail.com">krhikmah@gmail.com</a>
     </p>
 
     <div class="footer">
-      &copy; 2026 KR Hikma Apps. All rights reserved.
+      <span>&copy; 2026 KR Hikma Apps. All rights reserved.</span>
+      <a class="nav-link" href="./terms.html">Terms of Service</a>
     </div>
   </main>
 </body>
