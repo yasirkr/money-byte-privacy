@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyB: Expense Manager — Offline Personal Finance App</title>
+  <meta name="description" content="Track Cash, Bank, UPI, Credit Cards, Budgets, and Lent/Borrowed Ledgers in one 100% offline Android app. No ads, no SMS reading." />
+  <meta property="og:title" content="MoneyB: Expense Manager" />
+  <meta property="og:description" content="Cash, Bank, UPI, Cards & Lent Ledger in one offline-first Android app." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-dark: #0B132B;
+      --bg-navy: #172554;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --sky: #38BDF8;
+      --sky-hover: #0EA5E9;
+      --emerald: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1E3A8A 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 40px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Brand Header */
+    .logo-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1E3A8A, #0F172A);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-name span {
+      color: var(--sky);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-top: 4px;
+    }
+
+    .hero-headline {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 22px;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 10px;
+      max-width: 420px;
+    }
+
+    /* Privacy Pill */
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Primary Google Play CTA */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 24px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: #0F172A;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .play-btn:hover {
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.28);
+    }
+
+    .play-btn-text {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .play-btn-small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+    }
+
+    .play-btn-big {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .store-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Features Grid */
+    .features {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feature-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 480px) {
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- App Icon -->
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="13" width="32" height="12" rx="5" fill="#38BDF8" />
+        <rect x="8" y="20" width="44" height="32" rx="10" fill="#F8FAFC" />
+        <rect x="36" y="30" width="18" height="12" rx="6" fill="#1E3A8A" />
+        <circle cx="42" cy="36" r="3" fill="#38BDF8" />
+        <rect x="46" y="11" width="6" height="6" rx="1.5" fill="#F8FAFC" />
+        <rect x="53" y="15" width="7" height="7" rx="1.8" fill="#38BDF8" />
+      </svg>
+    </div>
+
+    <h1 class="brand-name">Money<span>B</span></h1>
+    <div class="brand-sub">Expense Manager</div>
+
+    <h2 class="hero-headline">Cash, Bank, UPI, Cards &amp; Loans in One Offline App</h2>
+    <p class="hero-desc">
+      Stop wondering where your salary went by the 15th. Track every rupee in seconds with full privacy on your device.
+    </p>
+
+    <div class="trust-pill">
+      <span>&#10003;</span> 100% Offline · No Ads · No Bank/SMS Linking
+    </div>
+
+    <!-- Direct Google Play Button -->
+    <a
+      class="play-btn"
+      href="https://play.google.com/store/apps/details?id=com.krhikma.moneybyte"
+      rel="noopener noreferrer"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2V19.8C3 20.6 3.2 21.2 3.6 21.6L3.7 21.7L12.5 12.9V12.7V12.5L3.7 3.7L3.6 2.4Z" fill="#00D2FF"/>
+        <path d="M15.4 15.8L12.5 12.9V12.7V12.5L15.4 9.6L15.5 9.7L19 11.7C20 12.2 20 13.2 19 13.7L15.5 15.7L15.4 15.8Z" fill="#FFC107"/>
+        <path d="M15.5 15.7L12.5 12.7L3.6 21.6C3.9 22 4.5 22 5.2 21.6L15.5 15.7Z" fill="#F44336"/>
+        <path d="M15.5 9.7L5.2 3.8C4.5 3.4 3.9 3.4 3.6 3.8L12.5 12.7L15.5 9.7Z" fill="#4CAF50"/>
+      </svg>
+      <span class="play-btn-text">
+        <span class="play-btn-small">Get it on</span>
+        <span class="play-btn-big">Google Play</span>
+      </span>
+    </a>
+    <p class="store-note">Free for Android · Built by KR Hikma Apps</p>
+
+    <!-- Key Highlights -->
+    <section class="features" aria-label="Key features">
+      <div class="feature-card">
+        <div class="feature-icon">&#128179;</div>
+        <div>
+          <div class="feature-title">All Accounts in One View</div>
+          <div class="feature-text">Manage cash, bank accounts, UPI wallets, credit card dues, and net worth together.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#129309;</div>
+        <div>
+          <div class="feature-title">Lent &amp; Borrowed Ledger</div>
+          <div class="feature-text">Track IOUs, due dates, and settlements so you never forget who owes you money.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128202;</div>
+        <div>
+          <div class="feature-title">Budgets, Bills &amp; Goals</div>
+          <div class="feature-text">Set monthly category budgets, EMI/bill reminders, chit funds, and savings goals.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128274;</div>
+        <div>
+          <div class="feature-title">Private &amp; Backed Up</div>
+          <div class="feature-text">Local SQLite storage with Biometric Lock, PDF/CSV exports, and optional Google Drive backup.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Privacy Policy</a>
+        <a href="mailto:krhikmah@gmail.com">Support</a>
+      </div>
+      <p>&copy; 2026 KR Hikma Apps · MoneyB: Expense Manager</p>
+    </footer>
+  </main>
+</body>
+</html>
