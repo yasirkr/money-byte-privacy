@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MoneyB: Expense Manager — Offline Personal Finance App</title>
-  <meta name="description" content="Track Cash, Bank, UPI, Credit Cards, Budgets, and Lent/Borrowed Ledgers in one 100% offline Android app. No ads, no SMS reading." />
+  <title>MoneyB: Expense Manager — Offline Money Management & Budget Tracker</title>
+  <meta name="description" content="MoneyB: Expense Manager is a fast, privacy-first offline expense manager, money management app, monthly budget tracker, RD savings goal, recurring bills, due reminders & chit tracker for Android." />
+  <meta name="keywords" content="Expense Management, Money Management, Budget Tracker, Savings Goal, Recurring Bills, Due Reminders, EMI Reminders, Offline Expense Manager, RD Tracker, Chit Fund Tracker, MoneyB" />
   <meta property="og:title" content="MoneyB: Expense Manager" />
-  <meta property="og:description" content="Cash, Bank, UPI, Cards & Lent Ledger in one offline-first Android app." />
+  <meta property="og:description" content="Offline expense manager, monthly budget tracker, RD savings goals, recurring bills, due reminders & chit tracker." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -17,8 +18,8 @@
       --text-main: #F8FAFC;
       --text-muted: #94A3B8;
       --sky: #38BDF8;
-      --sky-hover: #0EA5E9;
       --emerald: #34D399;
+      --amber: #FBBF24;
     }
 
     * {
@@ -29,7 +30,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top center, #1E3A8A 0%, var(--bg-dark) 62%);
+      background: radial-gradient(circle at top center, #1E3A8A 0%, var(--bg-dark) 55%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.55;
@@ -37,9 +38,9 @@
     }
 
     .container {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 40px 20px 32px;
+      padding: 36px 18px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -57,7 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand-name {
@@ -81,17 +82,17 @@
     }
 
     .hero-headline {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      margin-top: 22px;
-      line-height: 1.3;
+      margin-top: 20px;
+      line-height: 1.32;
     }
 
     .hero-desc {
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.93rem;
       margin-top: 10px;
-      max-width: 420px;
+      max-width: 460px;
     }
 
     /* Privacy Pill */
@@ -99,13 +100,33 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(52, 211, 153, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.3);
       color: var(--emerald);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+
+    /* Highlighted Capability Chips */
+    .highlight-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      max-width: 480px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #E0F2FE;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
@@ -117,8 +138,8 @@
       gap: 12px;
       width: 100%;
       max-width: 320px;
-      margin-top: 24px;
-      padding: 15px 24px;
+      margin-top: 22px;
+      padding: 14px 24px;
       border-radius: 14px;
       background: #FFFFFF;
       color: #0F172A;
@@ -163,13 +184,25 @@
       margin-top: 10px;
     }
 
+    /* Section Heading */
+    .section-heading {
+      width: 100%;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
     /* Features Grid */
     .features {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-top: 32px;
       text-align: left;
     }
 
@@ -197,21 +230,66 @@
     }
 
     .feature-title {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .feature-text {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    /* MoneyB Pro Box */
+    .pro-card {
+      width: 100%;
+      margin-top: 20px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(30, 58, 138, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      text-align: left;
+    }
+
+    .pro-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0F172A;
+      background: var(--amber);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pro-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pro-text {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      margin-top: 6px;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      width: 100%;
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     /* Footer */
     footer {
       width: 100%;
-      margin-top: 36px;
+      margin-top: 32px;
       padding-top: 20px;
       border-top: 1px solid var(--card-border);
       font-size: 0.82rem;
@@ -236,7 +314,7 @@
       text-decoration: underline;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 520px) {
       .features {
         grid-template-columns: 1fr 1fr;
       }
@@ -260,16 +338,26 @@
     <h1 class="brand-name">Money<span>B</span></h1>
     <div class="brand-sub">Expense Manager</div>
 
-    <h2 class="hero-headline">Cash, Bank, UPI, Cards &amp; Loans in One Offline App</h2>
+    <h2 class="hero-headline">Offline Expense Manager, Monthly Budget, RD Savings, Bill &amp; Chit Tracker</h2>
     <p class="hero-desc">
-      Stop wondering where your salary went by the 15th. Track every rupee in seconds with full privacy on your device.
+      A fast, privacy-first personal finance and daily money tracker designed to keep your household and personal records organized right on your device. Core ledger data stays stored locally with no mandatory sign-up required.
     </p>
 
     <div class="trust-pill">
-      <span>&#10003;</span> 100% Offline · No Ads · No Bank/SMS Linking
+      <span>&#10003;</span> 100% Offline Core · No Mandatory Sign-Up · Private on Device
     </div>
 
-    <!-- Direct Google Play Button -->
+    <!-- Highlighted Core Capabilities -->
+    <div class="highlight-chips" aria-label="Highlighted capabilities">
+      <span class="chip">Expense Management</span>
+      <span class="chip">Money Management</span>
+      <span class="chip">Budget Tracker</span>
+      <span class="chip">Savings Goals &amp; RD</span>
+      <span class="chip">Recurring Bills</span>
+      <span class="chip">Due Reminders</span>
+    </div>
+
+    <!-- Primary Google Play Button -->
     <a
       class="play-btn"
       href="https://play.google.com/store/apps/details?id=com.krhikma.moneybyte"
@@ -286,42 +374,104 @@
         <span class="play-btn-big">Google Play</span>
       </span>
     </a>
-    <p class="store-note">Free for Android · Built by KR Hikma Apps</p>
+    <p class="store-note">Free to start on Android · Built by KR Hikma Apps</p>
 
-    <!-- Key Highlights -->
+    <!-- Key Features -->
+    <div class="section-heading">Key Features</div>
     <section class="features" aria-label="Key features">
       <div class="feature-card">
         <div class="feature-icon">&#128179;</div>
         <div>
-          <div class="feature-title">All Accounts in One View</div>
-          <div class="feature-text">Manage cash, bank accounts, UPI wallets, credit card dues, and net worth together.</div>
+          <div class="feature-title">Daily Income, Expense &amp; Transfer Tracking</div>
+          <div class="feature-text">Log daily income, expenses, account transfers, and lending/borrowing entries in seconds with clean categories, autocomplete notes, quick-entry shortcuts, daily safe spend guidance, and instant search.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128200;</div>
+        <div>
+          <div class="feature-title">Monthly Category Budgets &amp; Alerts</div>
+          <div class="feature-text">Set monthly spending limits by category, track progress bars as you spend, and get timely reminders for upcoming bills, budget thresholds, card dues, and pending repayments.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#127919;</div>
+        <div>
+          <div class="feature-title">Savings Goals &amp; Recurring Deposits (RD / SIP)</div>
+          <div class="feature-text">Plan target savings goals and fixed monthly RDs or SIPs. Supports ongoing midway RDs with opening balances, due-day reminders, and one-tap monthly paid tracking.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#128276;</div>
+        <div>
+          <div class="feature-title">Recurring Bills &amp; EMI Reminders</div>
+          <div class="feature-text">Track monthly rent, utility bills, subscriptions, and loan EMIs with due-day visibility, editable payment amounts, and automatic monthly resets.</div>
         </div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">&#129309;</div>
         <div>
-          <div class="feature-title">Lent &amp; Borrowed Ledger</div>
-          <div class="feature-text">Track IOUs, due dates, and settlements so you never forget who owes you money.</div>
+          <div class="feature-title">Chit Funds &amp; Lent / Borrowed Ledger</div>
+          <div class="feature-text">Track monthly chit fund or kitty installments and payout months alongside money lent to or borrowed from friends, family, or contacts with partial or full settlement tracking.</div>
         </div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">&#128202;</div>
         <div>
-          <div class="feature-title">Budgets, Bills &amp; Goals</div>
-          <div class="feature-text">Set monthly category budgets, EMI/bill reminders, chit funds, and savings goals.</div>
+          <div class="feature-title">Visual Insights &amp; Month-Wise Comparison</div>
+          <div class="feature-text">Explore Weekly, Monthly, and Yearly charts across Income, Expenses, and Savings. Tap any category breakdown to inspect entries and compare 3M, 6M, or 12M trends with custom monthly start dates.</div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">&#129518;</div>
+        <div>
+          <div class="feature-title">EMI &amp; SIP Calculator</div>
+          <div class="feature-text">Estimate monthly loan EMIs and total interest or project long-term SIP growth right inside the app.</div>
         </div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">&#128274;</div>
         <div>
-          <div class="feature-title">Private &amp; Backed Up</div>
-          <div class="feature-text">Local SQLite storage with Biometric Lock, PDF/CSV exports, and optional Google Drive backup.</div>
+          <div class="feature-title">Security, Exports &amp; Optional Drive Backup</div>
+          <div class="feature-text">Protect your ledger with a 4-digit PIN and Android biometric/fingerprint unlock. Export monthly CSV spreadsheets or JSON snapshots anytime, or enable optional Google Drive Auto Backup (Daily or Weekly, with Wi-Fi option).</div>
         </div>
       </div>
     </section>
+
+    <!-- MoneyB Pro Section -->
+    <section class="pro-card" aria-label="MoneyB Pro">
+      <span class="pro-badge">Optional Upgrade</span>
+      <div class="pro-title">MoneyB Pro (Monthly or Lifetime)</div>
+      <p class="pro-text">
+        Start free with core tracking and starter limits, or upgrade via Google Play Billing to unlock unlimited accounts, categories, shortcuts, budgets, bills, chits, and goals, extended 6M/12M trend comparisons, full JSON backup/restore, and Google Drive Auto Backup.
+      </p>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <a
+        class="play-btn"
+        href="https://play.google.com/store/apps/details?id=com.krhikma.moneybyte"
+        rel="noopener noreferrer"
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2V19.8C3 20.6 3.2 21.2 3.6 21.6L3.7 21.7L12.5 12.9V12.7V12.5L3.7 3.7L3.6 2.4Z" fill="#00D2FF"/>
+          <path d="M15.4 15.8L12.5 12.9V12.7V12.5L15.4 9.6L15.5 9.7L19 11.7C20 12.2 20 13.2 19 13.7L15.5 15.7L15.4 15.8Z" fill="#FFC107"/>
+          <path d="M15.5 15.7L12.5 12.7L3.6 21.6C3.9 22 4.5 22 5.2 21.6L15.5 15.7Z" fill="#F44336"/>
+          <path d="M15.5 9.7L5.2 3.8C4.5 3.4 3.9 3.4 3.6 3.8L12.5 12.7L15.5 9.7Z" fill="#4CAF50"/>
+        </svg>
+        <span class="play-btn-text">
+          <span class="play-btn-small">Download Now on</span>
+          <span class="play-btn-big">Google Play</span>
+        </span>
+      </a>
+    </div>
 
     <!-- Footer -->
     <footer>
